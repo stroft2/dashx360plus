@@ -199,7 +199,7 @@ public sealed class JsonGameLibraryService : IGameLibraryService
                 exception is ArgumentException)
             {
                 Trace.TraceWarning(
-                    $"Skipped malformed DashX360 game-library entry {objectEntries}: {exception.Message}");
+                    $"Skipped malformed DashX360 game-library entry {entryCount}: {exception.Message}");
             }
         }
 

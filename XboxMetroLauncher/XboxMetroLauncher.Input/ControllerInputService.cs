@@ -148,7 +148,7 @@ public sealed class ControllerInputService : IDisposable
 
 	private static readonly TimeSpan MoveRepeatDelay = TimeSpan.FromMilliseconds(185.0);
 
-	private static readonly TimeSpan PollInterval = TimeSpan.FromMilliseconds(95.0);
+	private static readonly TimeSpan PollInterval = TimeSpan.FromMilliseconds(33.0);
 
 	private bool _isDispatching;
 
@@ -169,6 +169,15 @@ public sealed class ControllerInputService : IDisposable
 	private bool _isRunning;
 
 	public bool IsRunning => _isRunning;
+
+	public bool IsControllerConnected => _activeBackend != InputBackend.None;
+
+	public string ActiveBackendName => _activeBackend switch
+	{
+		InputBackend.XInput => $"XInput (Player {_activeXInputUserIndex + 1})",
+		InputBackend.DirectInput => "DirectInput",
+		_ => "None"
+	};
 
 	public ControllerInputService(Action<DashboardInputAction> onAction, Func<bool>? isEnabled = null)
 	{

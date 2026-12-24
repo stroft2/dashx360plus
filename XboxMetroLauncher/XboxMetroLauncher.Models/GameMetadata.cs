@@ -65,6 +65,16 @@ public sealed class GameMetadata
 
     public TimeSpan Playtime { get; set; }
 
+    public int LaunchCount { get; set; }
+
+    public bool IsHidden { get; set; }
+
+    public bool IsPinnedToHome { get; set; }
+
+    public string Notes { get; set; } = string.Empty;
+
+    public List<string> Tags { get; set; } = new List<string>();
+
     [JsonIgnore]
     public bool IsApplicationEntry =>
         string.Equals(EntryType, "App", StringComparison.OrdinalIgnoreCase) ||
@@ -167,5 +177,57 @@ public sealed class GameMetadata
         {
             Playtime = TimeSpan.Zero;
         }
+
+        LaunchCount = Math.Max(0, LaunchCount);
+        Notes ??= string.Empty;
+
+        if (Tags == null)
+        {
+            Tags = new List<string>();
+        }
+        else if (Tags.Count > 0)
+        {
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var normalizedTags = new List<string>(Tags.Count);
+            foreach (string rawTag in Tags)
+            {
+                if (string.IsNullOrWhiteSpace(rawTag))
+                {
+                    continue;
+                }
+                string trimmed = rawTag.Trim();
+                if (seen.Add(trimmed))
+                {
+                    normalizedTags.Add(trimmed);
+                }
+            }
+            Tags = normalizedTags;
+        }
+    }
+
+    public bool HasValidLaunchTarget()
+    {
+        if (string.Equals(LaunchType, "Steam", StringComparison.OrdinalIgnoreCase))
+        {
+            return !string.IsNullOrWhiteSpace(SteamAppId);
+        }
+
+        if (string.Equals(LaunchType, "Url", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(LaunchType, "Uri", StringComparison.OrdinalIgnoreCase))
+        {
+            return !string.IsNullOrWhiteSpace(LaunchCommand) || !string.IsNullOrWhiteSpace(ExecutablePath);
+        }
+
+        if (!string.IsNullOrWhiteSpace(ExecutablePath))
+        {
+            return File.Exists(ExecutablePath) || Directory.Exists(ExecutablePath);
+        }
+
+        if (!string.IsNullOrWhiteSpace(LaunchCommand))
+        {
+            return true;
+        }
+
+        return false;
     }
 }

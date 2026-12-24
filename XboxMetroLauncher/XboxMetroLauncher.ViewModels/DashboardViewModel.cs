@@ -5679,6 +5679,7 @@ public sealed class DashboardViewModel : ObservableObject
 			_runningGameService.Track(card.Game, gameLaunchResult.TrackedProcess);
 			await BringLaunchedGameToForegroundAsync(gameLaunchResult.TrackedProcess);
 			card.Game.LastPlayed = DateTimeOffset.Now;
+			card.Game.LaunchCount++;
 			if (card.Game.Playtime < TimeSpan.Zero)
 			{
 				card.Game.Playtime = TimeSpan.Zero;

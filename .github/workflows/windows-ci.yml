@@ -34,3 +34,14 @@ jobs:
 
       - name: Run tests
         run: dotnet test tests/DashX360.Tests/DashX360.Tests.csproj --configuration Release --no-restore
+
+      - name: Publish Windows app
+        run: dotnet publish XboxMetroLauncher.csproj --configuration Release --no-restore --output "${{ github.workspace }}/artifacts/DashX360" -p:Platform=x64 -p:PublicRelease=false --self-contained false
+
+      - name: Upload runnable Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: DashX360-Metro-Windows-x64
+          path: artifacts/DashX360/
+          if-no-files-found: error
+          retention-days: 14

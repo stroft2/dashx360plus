@@ -333,7 +333,7 @@ public sealed class DashboardViewModel : ObservableObject
 
 	public IEnumerable<GameCardViewModel> RecentGames => Games.Where((GameCardViewModel game) => !game.Game.IsApplicationEntry).OrderByDescending((GameCardViewModel game) => game.Game.LastPlayed ?? DateTimeOffset.MinValue).Take(8);
 
-	public IEnumerable<GameCardViewModel> PinnedGames => Games.Where((GameCardViewModel game) => !game.Game.IsApplicationEntry && game.Game.IsFavorite).Take(8);
+	public IEnumerable<GameCardViewModel> PinnedGames => Games.Where((GameCardViewModel game) => !game.Game.IsApplicationEntry && (game.Game.IsPinnedToHome || game.Game.IsFavorite)).Take(8);
 
 	public IEnumerable<GameCardViewModel> ImportedGames => Games.Where((GameCardViewModel game) => !string.Equals(game.Game.EffectiveSource, "Manual", StringComparison.OrdinalIgnoreCase));
 
@@ -4764,7 +4764,7 @@ public sealed class DashboardViewModel : ObservableObject
 	{
 		if (showPins)
 		{
-			return Games.Where((GameCardViewModel game) => !IsAppEntry(game.Game) && game.Game.IsFavorite).ToList();
+			return Games.Where((GameCardViewModel game) => !IsAppEntry(game.Game) && (game.Game.IsPinnedToHome || game.Game.IsFavorite)).ToList();
 		}
 		if (showApps)
 		{
@@ -7712,7 +7712,9 @@ public sealed class DashboardViewModel : ObservableObject
 		if (SelectedGame != null)
 		{
 			GameCardViewModel toggledGame = SelectedGame;
-			toggledGame.Game.IsFavorite = !toggledGame.Game.IsFavorite;
+			bool shouldPin = !toggledGame.Game.IsPinnedToHome && !toggledGame.Game.IsFavorite;
+			toggledGame.Game.IsFavorite = shouldPin;
+			toggledGame.Game.IsPinnedToHome = shouldPin;
 			await PersistLibraryAsync();
 			RefreshDerivedLists();
 			if (toggledGame.Game.IsFavorite)

@@ -2018,6 +2018,7 @@
             <Button Name="SteamDetailsPinButton" Grid.Row="1" Grid.Column="1" Content="Pin to Tray" Margin="4,4,0,0" Style="{StaticResource GameDetailsTileButtonStyle}" Command="{Binding SetOpenTrayGameCommand}" Visibility="{Binding SelectedGame.IsSteamGame, Converter={StaticResource BooleanToVisibilityConverter}}" />
             <Button Name="ManualDetailsLaunchButton" Grid.Row="0" Grid.Column="0" Content="Launch" Style="{StaticResource GameDetailsTileButtonStyle}" Command="{Binding LaunchGameCommand}" CommandParameter="{Binding SelectedGame}" Visibility="{Binding SelectedGame.IsManualGame, Converter={StaticResource BooleanToVisibilityConverter}}" />
             <Button Name="ManualDetailsPinButton" Grid.Row="0" Grid.Column="1" Content="Pin to Tray" Margin="4,0,0,0" Style="{StaticResource GameDetailsTileButtonStyle}" Command="{Binding SetOpenTrayGameCommand}" Visibility="{Binding SelectedGame.IsManualGame, Converter={StaticResource BooleanToVisibilityConverter}}" />
+            <Button Name="GameDetailsHomePinButton" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="ADD / REMOVE HOME PIN" Margin="0,4,0,0" Style="{StaticResource GameDetailsTileButtonStyle}" Command="{Binding ToggleFavoriteCommand}" />
             <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="2" Margin="8,0,0,0" BorderBrush="#44000000" BorderThickness="1" Background="{DynamicResource MetroGreenBrush}">
               <Grid>
                 <Border Margin="8" RenderOptions.BitmapScalingMode="HighQuality">
@@ -2085,7 +2086,35 @@
               <TextBlock Text="Online Capabilities" Foreground="#FFE2B72C" FontSize="19" FontWeight="SemiBold" />
               <TextBlock Foreground="#FFFFFFFF" FontSize="20" LineHeight="28" Margin="0,5,0,0" TextWrapping="Wrap" Text="{Binding GameDetailsOnlineCapabilitiesText}" />
             </StackPanel>
-            <TextBlock Grid.Column="2" Foreground="#FFFFFFFF" FontSize="21" LineHeight="30" TextWrapping="Wrap" Text="{Binding GameDetailsNoteText}" />
+            <StackPanel Grid.Column="2">
+              <TextBlock Foreground="#FFFFFFFF" FontSize="21" LineHeight="30" TextWrapping="Wrap" MaxHeight="138"
+                         Text="{Binding GameDetailsNoteText}" />
+              <Border Background="#55313D43" BorderBrush="#55FFFFFF" BorderThickness="1" Padding="12" Margin="0,18,0,0">
+                <StackPanel>
+                  <TextBlock Text="YOUR LIBRARY DATA" Foreground="#FFB5DDAA" FontSize="13" FontWeight="SemiBold" />
+                  <TextBlock Text="{Binding SelectedGame.Game.LaunchCount, StringFormat={}{0} launches}"
+                             Foreground="#FFFFFFFF" FontSize="17" Margin="0,5,0,10" />
+                  <TextBlock Text="TAGS" Foreground="#BFFFFFFF" FontSize="12" FontWeight="SemiBold" />
+                  <ItemsControl ItemsSource="{Binding SelectedGame.Game.Tags}" Margin="0,5,0,7">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <WrapPanel />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <Border Background="#663B8D45" Padding="7,3" Margin="0,0,5,5">
+                          <TextBlock Text="{Binding}" Foreground="#FFFFFFFF" FontSize="12" />
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                  <TextBlock Text="NOTES" Foreground="#BFFFFFFF" FontSize="12" FontWeight="SemiBold" />
+                  <TextBlock Text="{Binding SelectedGame.Game.Notes, TargetNullValue='No notes added.'}"
+                             Foreground="#FFFFFFFF" FontSize="14" Margin="0,4,0,0" TextWrapping="Wrap" MaxHeight="62" />
+                </StackPanel>
+              </Border>
+            </StackPanel>
           </Grid>
           <ItemsControl Name="GameDetailsExtrasPanel" Width="810" Height="312" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="228,184,0,0" ItemsSource="{Binding GameDetailsPreviewExtras}" Visibility="{Binding IsGameDetailsExtrasTab, Converter={StaticResource BooleanToVisibilityConverter}}">
             <UIElement.RenderTransform>

@@ -1,148 +1,89 @@
 <UserControl x:Class="XboxMetroLauncher.Views.Tabs.HomeTabView"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <Grid Background="#00FFFFFF" Margin="58,8,58,8">
-    <Grid.RowDefinitions>
-      <RowDefinition Height="310" />
-      <RowDefinition Height="12" />
-      <RowDefinition Height="*" />
-    </Grid.RowDefinitions>
-
-    <Grid Grid.Row="0">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="2.05*" />
-        <ColumnDefinition Width="14" />
-        <ColumnDefinition Width="0.95*" />
-      </Grid.ColumnDefinitions>
-
-      <Border Grid.Column="0" Background="#FF172126" BorderBrush="#55FFFFFF" BorderThickness="1" ClipToBounds="True">
-        <Grid>
-          <Image Source="{Binding Shell.FeaturedGame.BackgroundArtPath, Converter={StaticResource StringToImageSourceConverter}, ConverterParameter=1024}"
-                 Stretch="UniformToFill" Opacity="0.72" RenderOptions.BitmapScalingMode="HighQuality" />
-          <Rectangle>
-            <Rectangle.Fill>
-              <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                <GradientStop Color="#2210181D" Offset="0" />
-                <GradientStop Color="#5510181D" Offset="0.38" />
-                <GradientStop Color="#F210181D" Offset="1" />
-              </LinearGradientBrush>
-            </Rectangle.Fill>
-          </Rectangle>
-          <Grid Margin="30,22,30,24">
-            <Grid.RowDefinitions>
-              <RowDefinition Height="Auto" />
-              <RowDefinition Height="*" />
-              <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <StackPanel Orientation="Horizontal">
-              <Border Width="5" Height="18" Background="{DynamicResource MetroGreenBrush}" Margin="0,1,10,0" />
-              <TextBlock Text="DASHX360  /  HOME" Foreground="#E6FFFFFF" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
-              <TextBlock Text="SPOTLIGHT" Foreground="#FFB4D7A9" FontSize="14" FontWeight="SemiBold" Margin="18,0,0,0" VerticalAlignment="Center" />
-            </StackPanel>
-            <StackPanel Grid.Row="2" MaxWidth="650" HorizontalAlignment="Left">
-              <TextBlock Text="{Binding Shell.SpotlightTitle}" Foreground="#FFFFFFFF" FontSize="38"
-                         FontWeight="Light" TextTrimming="CharacterEllipsis" />
-              <TextBlock Text="{Binding Shell.SpotlightSubtitle}" Foreground="#DFFFFFFF" FontSize="16"
-                         Margin="0,3,0,17" TextTrimming="CharacterEllipsis" />
-              <StackPanel Orientation="Horizontal">
-                <Button Content="PLAY NOW" MinWidth="126" Height="42" Style="{StaticResource MetroActionButtonStyle}"
-                        Command="{Binding Shell.LaunchGameCommand}" CommandParameter="{Binding Shell.FeaturedGame}" />
-                <Button Content="GAME DETAILS" MinWidth="142" Height="42" Margin="10,0,0,0"
-                        Background="#55232F35" BorderBrush="#BFFFFFFF" Foreground="#FFFFFFFF"
-                        Style="{StaticResource MetroActionButtonStyle}"
-                        Command="{Binding Shell.ShowDetailsCommand}" CommandParameter="{Binding Shell.FeaturedGame}" />
-              </StackPanel>
-            </StackPanel>
-          </Grid>
-          <Border Height="3" Background="{DynamicResource MetroGreenBrush}" VerticalAlignment="Bottom" HorizontalAlignment="Left" Width="156" />
-        </Grid>
-      </Border>
-
-      <Border Grid.Column="2" Background="#D913191D" BorderBrush="#55FFFFFF" BorderThickness="1" Padding="20,18,20,16">
-        <Grid>
-          <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-          </Grid.RowDefinitions>
-          <TextBlock Text="YOUR LIBRARY" Foreground="#FFFFFFFF" FontSize="23" FontWeight="Light" />
-          <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,3,0,15">
-            <TextBlock Text="{Binding Shell.Games.Count}" Foreground="#FFFFFFFF" FontSize="34" FontWeight="Light" />
-            <TextBlock Text="  entries ready to explore" Foreground="#BFFFFFFF" FontSize="13" VerticalAlignment="Center" />
-          </StackPanel>
-          <UniformGrid Grid.Row="2" Columns="2" Rows="2">
-            <Button Content="MY GAMES" Margin="0,0,7,7" Height="48" FontSize="13"
-                    Style="{StaticResource MetroActionButtonStyle}" Command="{Binding Shell.OpenMyGamesCommand}" />
-            <Button Content="MY PINS" Margin="7,0,0,7" Height="48" FontSize="13"
-                    Background="#FF315D35" Style="{StaticResource MetroActionButtonStyle}" Command="{Binding Shell.OpenMyPinsCommand}" />
-            <Button Content="SEARCH" Margin="0,7,7,0" Height="48" FontSize="13"
-                    Background="#FF35444B" Style="{StaticResource MetroActionButtonStyle}" Command="{Binding Shell.OpenSearchCommand}" />
-            <Button Content="ADD GAME" Margin="7,7,0,0" Height="48" FontSize="13"
-                    Background="#FF35444B" Style="{StaticResource MetroActionButtonStyle}" Command="{Binding Shell.AddGameCommand}" />
-          </UniformGrid>
-          <TextBlock Grid.Row="3" Text="A  SELECT     Y  SEARCH     B  BACK" Foreground="#99FFFFFF"
-                     FontSize="11" Margin="0,13,0,0" />
-        </Grid>
-      </Border>
-    </Grid>
-
-    <Grid Grid.Row="2">
-      <Grid.RowDefinitions>
-        <RowDefinition Height="Auto" />
-        <RowDefinition Height="*" />
-      </Grid.RowDefinitions>
-      <Grid>
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="*" />
-          <ColumnDefinition Width="Auto" />
-        </Grid.ColumnDefinitions>
-        <StackPanel Orientation="Horizontal">
-          <TextBlock Text="JUMP BACK IN" Foreground="#FFFFFFFF" FontSize="22" FontWeight="Light" />
-          <TextBlock Text="  /  RECENT GAMES" Foreground="#BFFFFFFF" FontSize="13" VerticalAlignment="Center" Margin="8,3,0,0" />
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Grid ClipToBounds="True" Background="#FF101214">
+  <Image Source="{Binding Shell.FeaturedGame.BackgroundArtPath, Converter={StaticResource StringToImageSourceConverter}, ConverterParameter=1280}" Stretch="UniformToFill" Opacity="0.34" RenderOptions.BitmapScalingMode="HighQuality"/>
+  <Rectangle><Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+   <GradientStop Color="#A8101418" Offset="0"/><GradientStop Color="#D9101418" Offset="0.52"/><GradientStop Color="#F5101418" Offset="1"/>
+  </LinearGradientBrush></Rectangle.Fill></Rectangle>
+  <Grid Margin="52,17,52,15">
+   <Grid.RowDefinitions>
+    <RowDefinition Height="26"/><RowDefinition Height="8"/><RowDefinition Height="150"/><RowDefinition Height="13"/>
+    <RowDefinition Height="76"/><RowDefinition Height="13"/><RowDefinition Height="23"/><RowDefinition Height="7"/><RowDefinition Height="*"/>
+   </Grid.RowDefinitions>
+   <Grid Grid.Row="0">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <TextBlock Text="JUMP BACK IN" Foreground="#FFFFFFFF" FontSize="23" FontWeight="SemiBold"/>
+     <TextBlock Text="  /  RECENTLY PLAYED" Foreground="#FFB8BEC3" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" Margin="7,3,0,0"/>
+    </StackPanel>
+    <Button Grid.Column="1" Content="VIEW ALL  >" Background="#00FFFFFF" BorderThickness="0" Foreground="#FFE4E9EC" FontSize="12" FontWeight="SemiBold" Padding="12,0" Command="{Binding Shell.OpenMyGamesCommand}"/>
+   </Grid>
+   <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" PanningMode="HorizontalOnly">
+    <ItemsControl ItemsSource="{Binding Shell.RecentGames}">
+     <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+     <ItemsControl.ItemTemplate><DataTemplate>
+      <Button Width="184" Height="150" Margin="0,0,10,0" Style="{StaticResource X360TileButtonStyle}" Command="{Binding DataContext.Shell.ShowDetailsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}">
+       <Grid ClipToBounds="True" Background="#FF20272C">
+        <Image Source="{Binding CoverArtPath, Converter={StaticResource StringToImageSourceConverter}, ConverterParameter=320}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
+        <Rectangle><Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#10000000" Offset="0"/><GradientStop Color="#18000000" Offset="0.42"/><GradientStop Color="#E8000000" Offset="1"/></LinearGradientBrush></Rectangle.Fill></Rectangle>
+        <Border BorderBrush="#38FFFFFF" BorderThickness="1"/>
+        <StackPanel VerticalAlignment="Bottom" Margin="11,0,9,10">
+         <TextBlock Text="{Binding TileTitle}" Foreground="#FFFFFFFF" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+         <TextBlock Text="{Binding Subtitle}" Foreground="#FFD3D9DC" FontSize="10" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
         </StackPanel>
-        <Button Grid.Column="1" Content="VIEW ALL GAMES  ›" Background="#00FFFFFF" BorderThickness="0"
-                Foreground="#FFE6F2E3" FontSize="13" Padding="12,2"
-                Command="{Binding Shell.OpenMyGamesCommand}" />
-      </Grid>
-      <ScrollViewer Grid.Row="1" Margin="0,8,0,0" HorizontalScrollBarVisibility="Hidden"
-                    VerticalScrollBarVisibility="Disabled" PanningMode="HorizontalOnly">
-        <ItemsControl ItemsSource="{Binding Shell.RecentGames}">
-          <ItemsControl.ItemsPanel>
-            <ItemsPanelTemplate>
-              <StackPanel Orientation="Horizontal" />
-            </ItemsPanelTemplate>
-          </ItemsControl.ItemsPanel>
-          <ItemsControl.ItemTemplate>
-            <DataTemplate>
-              <Button Width="204" Height="91" Margin="0,0,9,0" Style="{StaticResource X360TileButtonStyle}"
-                      Command="{Binding DataContext.Shell.ShowDetailsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                      CommandParameter="{Binding}">
-                <Border Background="#CC172126" BorderBrush="#55FFFFFF" BorderThickness="1" Padding="8">
-                  <Grid>
-                    <Grid.ColumnDefinitions>
-                      <ColumnDefinition Width="61" />
-                      <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <Border Background="#FF26343A" ClipToBounds="True">
-                      <Image Source="{Binding CoverArtPath, Converter={StaticResource StringToImageSourceConverter}, ConverterParameter=160}"
-                             Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
-                    </Border>
-                    <StackPanel Grid.Column="1" Margin="10,7,3,5" VerticalAlignment="Center">
-                      <TextBlock Text="{Binding TileTitle}" Foreground="#FFFFFFFF" FontSize="15"
-                                 FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                      <TextBlock Text="{Binding Subtitle}" Foreground="#BFFFFFFF" FontSize="11"
-                                 Margin="0,4,0,0" TextTrimming="CharacterEllipsis" />
-                      <TextBlock Text="VIEW DETAILS  ›" Foreground="#FFB5DDAA" FontSize="10"
-                                 Margin="0,8,0,0" FontWeight="SemiBold" />
-                    </StackPanel>
-                  </Grid>
-                </Border>
-              </Button>
-            </DataTemplate>
-          </ItemsControl.ItemTemplate>
-        </ItemsControl>
-      </ScrollViewer>
-    </Grid>
+       </Grid>
+      </Button>
+     </DataTemplate></ItemsControl.ItemTemplate>
+    </ItemsControl>
+   </ScrollViewer>
+   <Grid Grid.Row="4">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Button Grid.Column="0" Background="#FF107C10" BorderBrush="#FF238B25" BorderThickness="1" Command="{Binding Shell.OpenMyGamesCommand}" Style="{StaticResource X360TileButtonStyle}">
+     <Grid Margin="14,10"><Grid.ColumnDefinitions><ColumnDefinition Width="38"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <TextBlock Text="&#xE7FC;" FontFamily="Segoe MDL2 Assets" FontSize="26" Foreground="White" VerticalAlignment="Center"/>
+      <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0"><TextBlock Text="MY GAMES &amp; APPS" FontSize="13" FontWeight="SemiBold" Foreground="White"/><TextBlock Text="Browse your library" FontSize="10" Foreground="#DFFFFFFF" Margin="0,3,0,0"/></StackPanel>
+     </Grid>
+    </Button>
+    <Button Grid.Column="2" Background="#FF242B30" BorderBrush="#FF465057" BorderThickness="1" Command="{Binding Shell.OpenMyPinsCommand}" Style="{StaticResource X360TileButtonStyle}">
+     <Grid Margin="14,10"><Grid.ColumnDefinitions><ColumnDefinition Width="38"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <TextBlock Text="&#xE840;" FontFamily="Segoe MDL2 Assets" FontSize="25" Foreground="White" VerticalAlignment="Center"/>
+      <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0"><TextBlock Text="PINNED" FontSize="13" FontWeight="SemiBold" Foreground="White"/><TextBlock Text="Your favorite games" FontSize="10" Foreground="#FFBFC7CC" Margin="0,3,0,0"/></StackPanel>
+     </Grid>
+    </Button>
+    <Button Grid.Column="4" Background="#FF242B30" BorderBrush="#FF465057" BorderThickness="1" Command="{Binding Shell.OpenSearchCommand}" Style="{StaticResource X360TileButtonStyle}">
+     <Grid Margin="14,10"><Grid.ColumnDefinitions><ColumnDefinition Width="38"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="25" Foreground="White" VerticalAlignment="Center"/>
+      <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0"><TextBlock Text="SEARCH" FontSize="13" FontWeight="SemiBold" Foreground="White"/><TextBlock Text="Find a game" FontSize="10" Foreground="#FFBFC7CC" Margin="0,3,0,0"/></StackPanel>
+     </Grid>
+    </Button>
+    <Button Grid.Column="6" Background="#FF242B30" BorderBrush="#FF465057" BorderThickness="1" Command="{Binding Shell.OpenDashboardCustomizerCommand}" Style="{StaticResource X360TileButtonStyle}">
+     <Grid Margin="14,10"><Grid.ColumnDefinitions><ColumnDefinition Width="38"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <TextBlock Text="&#xE771;" FontFamily="Segoe MDL2 Assets" FontSize="25" Foreground="White" VerticalAlignment="Center"/>
+      <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0"><TextBlock Text="PERSONALIZE" FontSize="13" FontWeight="SemiBold" Foreground="White"/><TextBlock Text="Make Home yours" FontSize="10" Foreground="#FFBFC7CC" Margin="0,3,0,0"/></StackPanel>
+     </Grid>
+    </Button>
+   </Grid>
+   <Grid Grid.Row="6">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <TextBlock Text="PINNED TO HOME" Foreground="#FFFFFFFF" FontSize="18" FontWeight="SemiBold"/>
+    <TextBlock Grid.Column="1" Text="YOUR FAVORITES" Foreground="#FFABB4B9" FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center"/>
+   </Grid>
+   <ScrollViewer Grid.Row="8" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" PanningMode="HorizontalOnly">
+    <ItemsControl ItemsSource="{Binding Shell.PinnedGames}">
+     <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+     <ItemsControl.ItemTemplate><DataTemplate>
+      <Button Width="156" Height="106" Margin="0,0,9,0" Style="{StaticResource X360TileButtonStyle}" Command="{Binding DataContext.Shell.ShowDetailsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}">
+       <Grid ClipToBounds="True" Background="#FF20272C">
+        <Image Source="{Binding CoverArtPath, Converter={StaticResource StringToImageSourceConverter}, ConverterParameter=256}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
+        <Rectangle><Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#00000000" Offset="0.24"/><GradientStop Color="#E8000000" Offset="1"/></LinearGradientBrush></Rectangle.Fill></Rectangle>
+        <Border BorderBrush="#38FFFFFF" BorderThickness="1"/>
+        <TextBlock Text="{Binding TileTitle}" Foreground="#FFFFFFFF" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Bottom" Margin="9,0,8,8" TextTrimming="CharacterEllipsis"/>
+       </Grid>
+      </Button>
+     </DataTemplate></ItemsControl.ItemTemplate>
+    </ItemsControl>
+   </ScrollViewer>
   </Grid>
+ </Grid>
 </UserControl>

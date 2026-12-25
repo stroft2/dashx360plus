@@ -41,16 +41,16 @@ jobs:
       - name: Upload runnable Windows build
         uses: actions/upload-artifact@v4
         with:
-          name: DashX360-Metro-Windows-x64
+          name: DashX360-Xbox-One-Windows-x64
           path: artifacts/DashX360/
           if-no-files-found: error
           retention-days: 14
 
-      - name: Prepare compact Metro update
+      - name: Prepare compact Xbox One update
         shell: pwsh
         run: |
           $publishPath = Join-Path $env:GITHUB_WORKSPACE "artifacts/DashX360"
-          $updatePath = Join-Path $env:GITHUB_WORKSPACE "artifacts/DashX360-Metro-Update"
+          $updatePath = Join-Path $env:GITHUB_WORKSPACE "artifacts/DashX360-Xbox-One-Update"
           $assemblyPath = Join-Path $publishPath "DashX360.dll"
 
           if (-not (Test-Path -LiteralPath $assemblyPath -PathType Leaf)) {
@@ -61,14 +61,14 @@ jobs:
           Copy-Item -LiteralPath $assemblyPath -Destination $updatePath
 
           $readme = @"
-          DashX360 compact Metro update
+          DashX360 compact Xbox One dashboard update
 
           Compatible base build:
-          GitHub Actions run 51684986738
-          Source commit 54ded2a2a362c8ec3c6450c875532d4ee4d4806b
+          GitHub Actions run 51707551068
+          Source commit c14293c5d49e39535f7d36bd6472d8f2713c0165
 
-          This update contains the rebuilt DashX360.dll only. The Home, Games,
-          and game-details XAML is compiled into this assembly. No runtime,
+          This update contains the rebuilt DashX360.dll only. The Xbox One-inspired
+          Home and navigation XAML is compiled into this assembly. No runtime,
           dependency, or game-library files are included.
 
           INSTALL
@@ -88,7 +88,7 @@ jobs:
       - name: Upload compact Metro update
         uses: actions/upload-artifact@v4
         with:
-          name: DashX360-Metro-Update
-          path: artifacts/DashX360-Metro-Update/
+          name: DashX360-Xbox-One-Update
+          path: artifacts/DashX360-Xbox-One-Update/
           if-no-files-found: error
           retention-days: 14

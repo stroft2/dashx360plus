@@ -60,6 +60,11 @@ jobs:
           New-Item -ItemType Directory -Path $updatePath -Force | Out-Null
           Copy-Item -LiteralPath $assemblyPath -Destination $updatePath
 
+          $soundSource = Join-Path $env:GITHUB_WORKSPACE "Assets/Audio/Sounds/XboxModern"
+          $soundDestination = Join-Path $updatePath "Assets/Audio/Sounds/XboxModern"
+          New-Item -ItemType Directory -Path $soundDestination -Force | Out-Null
+          Get-ChildItem -LiteralPath $soundSource -File | Copy-Item -Destination $soundDestination -Force
+
           $readme = @"
           DashX360 compact Xbox One dashboard update
 
@@ -67,14 +72,17 @@ jobs:
           GitHub Actions run 51707551068
           Source commit c14293c5d49e39535f7d36bd6472d8f2713c0165
 
-          This update contains the rebuilt DashX360.dll only. The Xbox One-inspired
-          Home and navigation XAML is compiled into this assembly. No runtime,
-          dependency, or game-library files are included.
+          This update contains the rebuilt DashX360.dll and the CC0 Xbox Modern
+          interface sound set under Assets/Audio/Sounds/XboxModern. The Xbox
+          One-inspired Home and navigation XAML and open Fluent UI glyph paths
+          are compiled into the assembly. No runtime, dependency, or game-library
+          files are included.
 
           INSTALL
           1. Close DashX360 completely.
           2. Make a backup copy of your existing DashX360.dll.
-          3. Copy this package's DashX360.dll into your DashX360 folder.
+          3. Copy DashX360.dll and the included Assets folder into your app folder,
+             preserving the Assets/Audio/Sounds/XboxModern path.
           4. Replace the existing file and launch DashX360.
 
           Do not apply this patch to a different base build. Keep your existing
@@ -82,10 +90,16 @@ jobs:
           "@
 
           Set-Content -LiteralPath (Join-Path $updatePath "README.txt") -Value $readme -Encoding utf8
-          $hash = (Get-FileHash -LiteralPath (Join-Path $updatePath "DashX360.dll") -Algorithm SHA256).Hash
-          Set-Content -LiteralPath (Join-Path $updatePath "SHA256SUMS.txt") -Value "$hash  DashX360.dll" -Encoding ascii
+          $hashLines = Get-ChildItem -LiteralPath $updatePath -File -Recurse |
+            Where-Object { $_.Name -ne "SHA256SUMS.txt" } |
+            ForEach-Object {
+              $relative = [System.IO.Path]::GetRelativePath($updatePath, $_.FullName).Replace('\', "/")
+              $hash = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash
+              "$hash  $relative"
+            }
+          Set-Content -LiteralPath (Join-Path $updatePath "SHA256SUMS.txt") -Value $hashLines -Encoding ascii
 
-      - name: Upload compact Metro update
+      - name: Upload compact Xbox One update
         uses: actions/upload-artifact@v4
         with:
           name: DashX360-Xbox-One-Update

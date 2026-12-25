@@ -218,6 +218,48 @@ public sealed class AudioService : IAudioService
 		["guide-blade-switch-4"] = new string[1] { "blades-switch-media-to-system.wav" }
 	};
 
+
+	private static readonly Dictionary<string, string[]> XboxModernSoundFiles = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
+	{
+		["boot-intro"] = new string[1] { "XboxModern/startup.wav" },
+		["startup"] = new string[1] { "XboxModern/startup.wav" },
+		["notify-popup"] = new string[1] { "XboxModern/notify-popup.wav" },
+		["page-left"] = new string[1] { "XboxModern/tab.wav" },
+		["page-right"] = new string[1] { "XboxModern/tab.wav" },
+		["tab"] = new string[1] { "XboxModern/tab.wav" },
+		["tab-switch-0"] = new string[1] { "XboxModern/tab.wav" },
+		["tab-switch-1"] = new string[1] { "XboxModern/tab.wav" },
+		["tab-switch-2"] = new string[1] { "XboxModern/tab.wav" },
+		["tab-switch-3"] = new string[1] { "XboxModern/tab.wav" },
+		["tab-switch-4"] = new string[1] { "XboxModern/tab.wav" },
+		["tab-switch-5"] = new string[1] { "XboxModern/tab.wav" },
+		["tab-switch-6"] = new string[1] { "XboxModern/tab.wav" },
+		["select"] = new string[1] { "XboxModern/select.wav" },
+		["settings-box"] = new string[1] { "XboxModern/select.wav" },
+		["menu-in"] = new string[1] { "XboxModern/menu-in.wav" },
+		["guide-music-sources-load"] = new string[1] { "XboxModern/menu-in.wav" },
+		["menu-out"] = new string[1] { "XboxModern/menu-out.wav" },
+		["activate"] = new string[1] { "XboxModern/select.wav" },
+		["back"] = new string[1] { "XboxModern/back.wav" },
+		["focus"] = new string[1] { "XboxModern/focus.wav" },
+		["hover"] = new string[1] { "XboxModern/focus.wav" },
+		["guide-open"] = new string[1] { "XboxModern/guide-open.wav" },
+		["guide-close"] = new string[1] { "XboxModern/guide-close.wav" },
+		["guide-blade-open"] = new string[1] { "XboxModern/guide-open.wav" },
+		["guide-blade-switch-1"] = new string[1] { "XboxModern/tab.wav" },
+		["guide-blade-switch-2"] = new string[1] { "XboxModern/tab.wav" },
+		["guide-blade-switch-3"] = new string[1] { "XboxModern/tab.wav" },
+		["guide-blade-switch-4"] = new string[1] { "XboxModern/tab.wav" },
+		["guide-hover"] = new string[1] { "XboxModern/focus.wav" },
+		["guide-select"] = new string[1] { "XboxModern/select.wav" },
+		["guide-type-1"] = new string[1] { "XboxModern/select.wav" },
+		["guide-type-2"] = new string[1] { "XboxModern/select.wav" },
+		["guide-type-3"] = new string[1] { "XboxModern/select.wav" },
+		["guide-type-backspace"] = new string[1] { "XboxModern/back.wav" },
+		["guide-back"] = new string[1] { "XboxModern/back.wav" },
+		["dash_2ndLevelClose"] = new string[1] { "XboxModern/menu-out.wav" }
+	};
+
 	public AudioService(Func<bool> isEnabled, Panel? host = null, Func<string>? selectedOutputDeviceName = null, Func<double>? dashboardVolume = null, Func<string>? dashboardSoundTheme = null)
 	{
 		_isEnabled = isEnabled;
@@ -603,7 +645,7 @@ public sealed class AudioService : IAudioService
 	private string? ResolveSoundPath(string soundName)
 	{
 		string[] value;
-		Dictionary<string, string[]> soundFiles = IsBladesSoundTheme() ? BladesSoundFiles : SoundFiles;
+		Dictionary<string, string[]> soundFiles = IsBladesSoundTheme() ? BladesSoundFiles : (IsXboxModernSoundTheme() ? XboxModernSoundFiles : SoundFiles);
 		string[] array = (soundFiles.TryGetValue(soundName, out value) || SoundFiles.TryGetValue(soundName, out value) ? value : new string[2]
 		{
 			soundName + ".mp3",
@@ -635,6 +677,18 @@ public sealed class AudioService : IAudioService
 		try
 		{
 			return string.Equals(_dashboardSoundTheme(), "Blades", StringComparison.OrdinalIgnoreCase);
+		}
+		catch
+		{
+			return false;
+		}
+	}
+
+	private bool IsXboxModernSoundTheme()
+	{
+		try
+		{
+			return string.Equals(_dashboardSoundTheme(), "Xbox Modern", StringComparison.OrdinalIgnoreCase);
 		}
 		catch
 		{

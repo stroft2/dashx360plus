@@ -363,7 +363,7 @@ public sealed class DashboardViewModel : ObservableObject
 		OpenMusicSourceBrowser();
 	}
 
-	public IReadOnlyList<string> DashboardSoundOptions { get; } = new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Metro", "Blades" });
+	public IReadOnlyList<string> DashboardSoundOptions { get; } = new _003C_003Ez__ReadOnlyArray<string>(new string[3] { "Metro", "Blades", "Xbox Modern" });
 
 	public IReadOnlyList<string> DashboardStartupOptions { get; } = new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Metro", "Blades" });
 
@@ -8884,6 +8884,10 @@ public sealed class DashboardViewModel : ObservableObject
 		if (string.Equals(value, "Blades", StringComparison.OrdinalIgnoreCase))
 		{
 			return "Blades";
+		}
+		if (string.Equals(value, "Xbox Modern", StringComparison.OrdinalIgnoreCase))
+		{
+			return "Xbox Modern";
 		}
 		return "Metro";
 	}

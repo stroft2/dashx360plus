@@ -3,6 +3,7 @@
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/themes/MetroTheme.xaml" />
+        <ResourceDictionary Source="/themes/XboxModernIcons.xaml" />
       </ResourceDictionary.MergedDictionaries>
       <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
       <converters:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter" />

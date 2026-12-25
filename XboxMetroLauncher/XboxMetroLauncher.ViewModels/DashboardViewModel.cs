@@ -2416,7 +2416,6 @@ public sealed class DashboardViewModel : ObservableObject
 				.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
 				.Distinct(StringComparer.OrdinalIgnoreCase)
 				.ToList();
-			OnPropertyChanged(nameof(SelectedGameTagsText));
 		}
 	}
 
@@ -2430,7 +2429,6 @@ public sealed class DashboardViewModel : ObservableObject
 				return;
 			}
 			SelectedGame.Game.Notes = value ?? string.Empty;
-			OnPropertyChanged(nameof(SelectedGameNotesText));
 		}
 	}
 

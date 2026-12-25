@@ -999,6 +999,8 @@ public sealed class DashboardViewModel : ObservableObject
 				OnPropertyChanged("SelectedCoverOffsetX");
 				OnPropertyChanged("SelectedCoverOffsetY");
 				RefreshGameDetailsPanels();
+				OnPropertyChanged(nameof(SelectedGameTagsText));
+				OnPropertyChanged(nameof(SelectedGameNotesText));
 			}
 		}
 	}
@@ -2398,6 +2400,37 @@ public sealed class DashboardViewModel : ObservableObject
 		private set
 		{
 			SetProperty(ref _visualizerPeak, value, "VisualizerPeak");
+		}
+	}
+
+	public string SelectedGameTagsText
+	{
+		get => SelectedGame?.Game.Tags == null ? string.Empty : string.Join(", ", SelectedGame.Game.Tags);
+		set
+		{
+			if (SelectedGame == null)
+			{
+				return;
+			}
+			SelectedGame.Game.Tags = (value ?? string.Empty)
+				.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+				.Distinct(StringComparer.OrdinalIgnoreCase)
+				.ToList();
+			OnPropertyChanged(nameof(SelectedGameTagsText));
+		}
+	}
+
+	public string SelectedGameNotesText
+	{
+		get => SelectedGame?.Game.Notes ?? string.Empty;
+		set
+		{
+			if (SelectedGame == null)
+			{
+				return;
+			}
+			SelectedGame.Game.Notes = value ?? string.Empty;
+			OnPropertyChanged(nameof(SelectedGameNotesText));
 		}
 	}
 
